@@ -1,0 +1,1071 @@
+BEGIN
+CREATE SCHEMA
+SET
+SET
+SET
+SET
+PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit|2026-12-19 00:54:00.452855+03
+SELECT 10
+SELECT 100
+SELECT 100
+SELECT 150000
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+SELECT 735893
+735893|135905
+ANALYZE
+№1 до
+CREATE VIEW
+Subquery Scan on "q1до"  (cost=22614.87..22616.25 rows=111 width=132) (actual time=257.590..257.609 rows=100.00 loops=1)
+  Buffers: shared hit=6 read=6359 written=3, temp read=148 written=311
+  ->  Sort  (cost=22614.87..22615.14 rows=111 width=140) (actual time=257.588..257.596 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=6 read=6359 written=3, temp read=148 written=311
+        ->  HashAggregate  (cost=22581.93..22611.10 rows=111 width=140) (actual time=257.368..257.475 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=3 read=6356 written=3, temp read=148 written=311
+              ->  Hash Join  (cost=19797.87..22085.28 rows=13244 width=64) (actual time=185.117..247.991 rows=13140.00 loops=1)
+                    Hash Cond: ("у"."Ведомство_id" = "в".id)
+                    Buffers: shared hit=3 read=6356 written=3, temp read=148 written=311
+                    ->  Hash Join  (cost=19796.64..22034.56 rows=13244 width=43) (actual time=185.092..245.629 rows=13140.00 loops=1)
+                          Hash Cond: ("р"."Услуга_id" = "у".id)
+                          Buffers: shared hit=2 read=6356 written=3, temp read=148 written=311
+                          ->  Hash Join  (cost=19793.39..21995.08 rows=13244 width=24) (actual time=185.060..243.078 rows=13140.00 loops=1)
+                                Hash Cond: ("з"."Регламент_id" = "р".id)
+                                Buffers: shared hit=1 read=6356 written=3, temp read=148 written=311
+                                ->  Hash Right Join  (cost=19790.14..21955.59 rows=13244 width=20) (actual time=185.026..240.844 rows=13140.00 loops=1)
+                                      Hash Cond: ("Событие_статуса"."Заявление_id" = "з".id)
+                                      Buffers: shared read=6356 written=3, temp read=148 written=311
+                                      ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=154.595..191.800 rows=135905.00 loops=1)
+                                            Group Key: "Событие_статуса"."Заявление_id"
+                                            Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                            Buffers: shared read=5545, temp read=148 written=311
+                                            ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=94.774..118.520 rows=135905.00 loops=1)
+                                                  Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                                  Rows Removed by Filter: 599988
+                                                  Buffers: shared read=5545
+                                      ->  Hash  (cost=4186.00..4186.00 rows=13244 width=16) (actual time=30.358..30.358 rows=13140.00 loops=1)
+                                            Buckets: 16384  Batches: 1  Memory Usage: 744kB
+                                            Buffers: shared read=811 written=3
+                                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..4186.00 rows=13244 width=16) (actual time=0.110..28.932 rows=13140.00 loops=1)
+                                                  Filter: (("Дата_и_время_подачи" <= CURRENT_TIMESTAMP) AND ("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)))
+                                                  Rows Removed by Filter: 136860
+                                                  Buffers: shared read=811 written=3
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.024..0.025 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.005..0.013 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.025..0.026 rows=100.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.005..0.012 rows=100.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.017..0.017 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.010..0.012 rows=10.00 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=117 read=46 written=14
+Planning Time: 1.615 ms
+Execution Time: 262.678 ms
+Subquery Scan on "q1до"  (cost=22614.87..22616.25 rows=111 width=132) (actual time=270.552..270.582 rows=100.00 loops=1)
+  Buffers: shared hit=15 read=6344, temp read=148 written=311
+  ->  Sort  (cost=22614.87..22615.14 rows=111 width=140) (actual time=270.550..270.561 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=15 read=6344, temp read=148 written=311
+        ->  HashAggregate  (cost=22581.93..22611.10 rows=111 width=140) (actual time=270.229..270.469 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=15 read=6344, temp read=148 written=311
+              ->  Hash Join  (cost=19797.87..22085.28 rows=13244 width=64) (actual time=189.787..259.084 rows=13140.00 loops=1)
+                    Hash Cond: ("у"."Ведомство_id" = "в".id)
+                    Buffers: shared hit=15 read=6344, temp read=148 written=311
+                    ->  Hash Join  (cost=19796.64..22034.56 rows=13244 width=43) (actual time=189.746..256.140 rows=13140.00 loops=1)
+                          Hash Cond: ("р"."Услуга_id" = "у".id)
+                          Buffers: shared hit=14 read=6344, temp read=148 written=311
+                          ->  Hash Join  (cost=19793.39..21995.08 rows=13244 width=24) (actual time=189.713..252.980 rows=13140.00 loops=1)
+                                Hash Cond: ("з"."Регламент_id" = "р".id)
+                                Buffers: shared hit=13 read=6344, temp read=148 written=311
+                                ->  Hash Right Join  (cost=19790.14..21955.59 rows=13244 width=20) (actual time=189.681..250.341 rows=13140.00 loops=1)
+                                      Hash Cond: ("Событие_статуса"."Заявление_id" = "з".id)
+                                      Buffers: shared hit=12 read=6344, temp read=148 written=311
+                                      ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=150.269..189.327 rows=135905.00 loops=1)
+                                            Group Key: "Событие_статуса"."Заявление_id"
+                                            Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                            Buffers: shared hit=6 read=5539, temp read=148 written=311
+                                            ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=91.573..114.781 rows=135905.00 loops=1)
+                                                  Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                                  Rows Removed by Filter: 599988
+                                                  Buffers: shared hit=6 read=5539
+                                      ->  Hash  (cost=4186.00..4186.00 rows=13244 width=16) (actual time=39.354..39.355 rows=13140.00 loops=1)
+                                            Buckets: 16384  Batches: 1  Memory Usage: 744kB
+                                            Buffers: shared hit=6 read=805
+                                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..4186.00 rows=13244 width=16) (actual time=0.098..36.743 rows=13140.00 loops=1)
+                                                  Filter: (("Дата_и_время_подачи" <= CURRENT_TIMESTAMP) AND ("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)))
+                                                  Rows Removed by Filter: 136860
+                                                  Buffers: shared hit=6 read=805
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.025..0.026 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.007..0.014 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.026..0.026 rows=100.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.006..0.013 rows=100.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.034..0.034 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.028..0.029 rows=10.00 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.597 ms
+Execution Time: 275.024 ms
+Subquery Scan on "q1до"  (cost=22614.87..22616.25 rows=111 width=132) (actual time=276.980..277.031 rows=100.00 loops=1)
+  Buffers: shared hit=13 read=6346, temp read=148 written=311
+  ->  Sort  (cost=22614.87..22615.14 rows=111 width=140) (actual time=276.977..276.995 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=13 read=6346, temp read=148 written=311
+        ->  HashAggregate  (cost=22581.93..22611.10 rows=111 width=140) (actual time=276.555..276.831 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE((min("Событие_статуса"."Дата_и_время_события")), CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=13 read=6346, temp read=148 written=311
+              ->  Hash Join  (cost=19797.87..22085.28 rows=13244 width=64) (actual time=184.234..265.903 rows=13140.00 loops=1)
+                    Hash Cond: ("у"."Ведомство_id" = "в".id)
+                    Buffers: shared hit=13 read=6346, temp read=148 written=311
+                    ->  Hash Join  (cost=19796.64..22034.56 rows=13244 width=43) (actual time=184.194..262.981 rows=13140.00 loops=1)
+                          Hash Cond: ("р"."Услуга_id" = "у".id)
+                          Buffers: shared hit=12 read=6346, temp read=148 written=311
+                          ->  Hash Join  (cost=19793.39..21995.08 rows=13244 width=24) (actual time=184.157..259.900 rows=13140.00 loops=1)
+                                Hash Cond: ("з"."Регламент_id" = "р".id)
+                                Buffers: shared hit=11 read=6346, temp read=148 written=311
+                                ->  Hash Right Join  (cost=19790.14..21955.59 rows=13244 width=20) (actual time=184.104..256.901 rows=13140.00 loops=1)
+                                      Hash Cond: ("Событие_статуса"."Заявление_id" = "з".id)
+                                      Buffers: shared hit=10 read=6346, temp read=148 written=311
+                                      ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=153.782..202.539 rows=135905.00 loops=1)
+                                            Group Key: "Событие_статуса"."Заявление_id"
+                                            Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                            Buffers: shared read=5545, temp read=148 written=311
+                                            ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=91.030..116.154 rows=135905.00 loops=1)
+                                                  Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                                  Rows Removed by Filter: 599988
+                                                  Buffers: shared read=5545
+                                      ->  Hash  (cost=4186.00..4186.00 rows=13244 width=16) (actual time=30.253..30.255 rows=13140.00 loops=1)
+                                            Buckets: 16384  Batches: 1  Memory Usage: 744kB
+                                            Buffers: shared hit=10 read=801
+                                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..4186.00 rows=13244 width=16) (actual time=0.100..28.875 rows=13140.00 loops=1)
+                                                  Filter: (("Дата_и_время_подачи" <= CURRENT_TIMESTAMP) AND ("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)))
+                                                  Rows Removed by Filter: 136860
+                                                  Buffers: shared hit=10 read=801
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.046..0.047 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.007..0.015 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.028..0.029 rows=100.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.008..0.015 rows=100.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.032..0.032 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.023..0.025 rows=10.00 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.663 ms
+Execution Time: 282.796 ms
+№3 до
+CREATE VIEW
+Subquery Scan on "q3до"  (cost=56133.21..56138.84 rows=450 width=317) (actual time=710.724..710.759 rows=120.00 loops=1)
+  Buffers: shared hit=2 read=6360 written=7, temp read=1665 written=1072
+  ->  Sort  (cost=56133.21..56134.34 rows=450 width=325) (actual time=710.722..710.737 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=2 read=6360 written=7, temp read=1665 written=1072
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=18555.67..23206.30 rows=150000 width=28) (actual time=280.491..434.100 rows=150000.00 loops=1)
+                Hash Cond: ("з_1".id = "ф"."Заявление_id")
+                Buffers: shared hit=2 read=6356 written=6, temp read=148 written=311
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.426..68.201 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=2 read=811 written=1
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.250..44.661 rows=150000.00 loops=1)
+                            Hash Cond: ("з_1"."Регламент_id" = "р".id)
+                            Buffers: shared hit=1 read=811 written=1
+                            ->  Seq Scan on "Заявление" "з_1"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.153..14.292 rows=150000.00 loops=1)
+                                  Buffers: shared read=811 written=1
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.069..0.069 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.028..0.043 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.075..0.075 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.032..0.048 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=17352.79..17352.79 rows=95710 width=12) (actual time=279.521..279.522 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared read=5545 written=5, temp read=148 written=311
+                      ->  Subquery Scan on "ф"  (cost=15438.59..17352.79 rows=95710 width=12) (actual time=191.881..246.267 rows=135905.00 loops=1)
+                            Buffers: shared read=5545 written=5, temp read=148 written=311
+                            ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=191.879..233.409 rows=135905.00 loops=1)
+                                  Group Key: "Событие_статуса"."Заявление_id"
+                                  Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                  Buffers: shared read=5545 written=5, temp read=148 written=311
+                                  ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=122.397..148.811 rows=135905.00 loops=1)
+                                        Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                        Rows Removed by Filter: 599988
+                                        Buffers: shared read=5545 written=5
+        ->  WindowAgg  (cost=32880.15..32907.08 rows=450 width=325) (actual time=710.168..710.511 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=2 read=6360 written=7, temp read=1665 written=1072
+              ->  WindowAgg  (cost=32880.11..32892.45 rows=450 width=221) (actual time=710.096..710.233 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=2 read=6360 written=7, temp read=1665 written=1072
+                    ->  Sort  (cost=32880.08..32881.20 rows=450 width=93) (actual time=710.075..710.085 rows=120.00 loops=1)
+                          Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                          Sort Method: quicksort  Memory: 35kB
+                          Buffers: shared hit=2 read=6360 written=7, temp read=1665 written=1072
+                          ->  Hash Left Join  (cost=32116.75..32860.25 rows=450 width=93) (actual time=703.811..709.906 rows=120.00 loops=1)
+                                Hash Cond: (("в".id = "н"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "н"."Месяц"))
+                                Buffers: shared hit=2 read=6357 written=6, temp read=1665 written=1072
+                                ->  Hash Left Join  (cost=27661.75..28402.88 rows=450 width=85) (actual time=652.683..658.731 rows=120.00 loops=1)
+                                      Hash Cond: (("в".id = "з"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "з"."Месяц"))
+                                      Buffers: shared hit=2 read=6357 written=6, temp read=909 written=1072
+                                      ->  Hash Left Join  (cost=20467.38..21206.15 rows=450 width=37) (actual time=543.525..549.522 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=2 read=6357 written=6, temp read=153 written=1071
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.179..0.232 rows=120.00 loops=1)
+                                                  Buffers: shared read=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.013..0.026 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.010..0.019 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.001..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.014..0.015 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared read=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.155..0.166 rows=10.00 loops=1)
+                                                              Buffers: shared read=1
+                                            ->  Hash  (cost=17484.38..17484.38 rows=150000 width=16) (actual time=542.390..542.391 rows=1380.00 loops=1)
+                                                  Buckets: 262144  Batches: 2  Memory Usage: 2081kB
+                                                  Buffers: shared hit=2 read=6356 written=6, temp read=148 written=1069
+                                                  ->  Subquery Scan on "п"  (cost=12562.50..17484.38 rows=150000 width=16) (actual time=540.605..541.291 rows=1380.00 loops=1)
+                                                        Buffers: shared hit=2 read=6356 written=6, temp read=148 written=1066
+                                                        ->  HashAggregate  (cost=12562.50..15984.38 rows=150000 width=16) (actual time=540.604..541.139 rows=1380.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Planned Partitions: 4  Batches: 1  Memory Usage: 2137kB
+                                                              Buffers: shared hit=2 read=6356 written=6, temp read=148 written=1066
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..3750.00 rows=150000 width=8) (actual time=280.500..513.355 rows=150000.00 loops=1)
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=2 read=6356 written=6, temp read=148 written=1066
+                                      ->  Hash  (cost=7164.38..7164.38 rows=2000 width=56) (actual time=109.137..109.138 rows=1380.00 loops=1)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 103kB
+                                            Buffers: temp read=756 written=1
+                                            ->  Subquery Scan on "з"  (cost=7104.38..7164.38 rows=2000 width=56) (actual time=108.215..108.921 rows=1380.00 loops=1)
+                                                  Buffers: temp read=756 written=1
+                                                  ->  HashAggregate  (cost=7104.38..7144.38 rows=2000 width=56) (actual time=108.214..108.817 rows=1380.00 loops=1)
+                                                        Group Key: "Даты_заявлений_1"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date
+                                                        Batches: 1  Memory Usage: 721kB
+                                                        Buffers: temp read=756 written=1
+                                                        ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..3746.25 rows=149250 width=32) (actual time=0.036..49.511 rows=135905.00 loops=1)
+                                                              Filter: ("Дата_завершения" IS NOT NULL)
+                                                              Rows Removed by Filter: 14095
+                                                              Storage: Disk  Maximum Storage: 6043kB
+                                                              Buffers: temp read=756 written=1
+                                ->  Hash  (cost=4425.00..4425.00 rows=2000 width=16) (actual time=51.114..51.115 rows=1380.00 loops=1)
+                                      Buckets: 2048  Batches: 1  Memory Usage: 81kB
+                                      Buffers: temp read=756
+                                      ->  Subquery Scan on "н"  (cost=4375.00..4425.00 rows=2000 width=16) (actual time=49.812..50.928 rows=1380.00 loops=1)
+                                            Buffers: temp read=756
+                                            ->  HashAggregate  (cost=4375.00..4405.00 rows=2000 width=16) (actual time=49.811..49.996 rows=1380.00 loops=1)
+                                                  Group Key: "Даты_заявлений_2"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date
+                                                  Batches: 1  Memory Usage: 153kB
+                                                  Buffers: temp read=756
+                                                  ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..4000.00 rows=50000 width=8) (actual time=0.039..36.362 rows=92196.00 loops=1)
+                                                        Filter: (COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн")
+                                                        Rows Removed by Filter: 57804
+                                                        Storage: Disk  Maximum Storage: 6043kB
+                                                        Buffers: temp read=756
+Planning:
+  Buffers: shared hit=37 read=16 written=6
+Planning Time: 2.439 ms
+Execution Time: 718.293 ms
+Subquery Scan on "q3до"  (cost=56133.21..56138.84 rows=450 width=317) (actual time=702.839..702.890 rows=120.00 loops=1)
+  Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+  ->  Sort  (cost=56133.21..56134.34 rows=450 width=325) (actual time=702.838..702.857 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=18555.67..23206.30 rows=150000 width=28) (actual time=229.704..404.934 rows=150000.00 loops=1)
+                Hash Cond: ("з_1".id = "ф"."Заявление_id")
+                Buffers: shared hit=14 read=6344, temp read=148 written=311
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.189..80.245 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=8 read=805
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.150..52.391 rows=150000.00 loops=1)
+                            Hash Cond: ("з_1"."Регламент_id" = "р".id)
+                            Buffers: shared hit=7 read=805
+                            ->  Seq Scan on "Заявление" "з_1"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.115..16.711 rows=150000.00 loops=1)
+                                  Buffers: shared hit=6 read=805
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.027..0.028 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.007..0.014 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.031..0.031 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.010..0.018 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=17352.79..17352.79 rows=95710 width=12) (actual time=229.154..229.155 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared hit=6 read=5539, temp read=148 written=311
+                      ->  Subquery Scan on "ф"  (cost=15438.59..17352.79 rows=95710 width=12) (actual time=156.213..202.659 rows=135905.00 loops=1)
+                            Buffers: shared hit=6 read=5539, temp read=148 written=311
+                            ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=156.212..191.266 rows=135905.00 loops=1)
+                                  Group Key: "Событие_статуса"."Заявление_id"
+                                  Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                  Buffers: shared hit=6 read=5539, temp read=148 written=311
+                                  ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=95.829..119.654 rows=135905.00 loops=1)
+                                        Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                        Rows Removed by Filter: 599988
+                                        Buffers: shared hit=6 read=5539
+        ->  WindowAgg  (cost=32880.15..32907.08 rows=450 width=325) (actual time=702.233..702.562 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+              ->  WindowAgg  (cost=32880.11..32892.45 rows=450 width=221) (actual time=702.211..702.344 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+                    ->  Sort  (cost=32880.08..32881.20 rows=450 width=93) (actual time=702.188..702.201 rows=120.00 loops=1)
+                          Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                          Sort Method: quicksort  Memory: 35kB
+                          Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+                          ->  Hash Left Join  (cost=32116.75..32860.25 rows=450 width=93) (actual time=696.678..702.149 rows=120.00 loops=1)
+                                Hash Cond: (("в".id = "н"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "н"."Месяц"))
+                                Buffers: shared hit=15 read=6344, temp read=1665 written=1072
+                                ->  Hash Left Join  (cost=27661.75..28402.88 rows=450 width=85) (actual time=639.790..645.220 rows=120.00 loops=1)
+                                      Hash Cond: (("в".id = "з"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "з"."Месяц"))
+                                      Buffers: shared hit=15 read=6344, temp read=909 written=1072
+                                      ->  Hash Left Join  (cost=20467.38..21206.15 rows=450 width=37) (actual time=531.396..536.779 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=15 read=6344, temp read=153 written=1071
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.030..0.073 rows=120.00 loops=1)
+                                                  Buffers: shared hit=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.008..0.017 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.007..0.013 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.002..0.003 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.019..0.025 rows=10.00 loops=1)
+                                                              Buffers: shared hit=1
+                                            ->  Hash  (cost=17484.38..17484.38 rows=150000 width=16) (actual time=530.726..530.728 rows=1380.00 loops=1)
+                                                  Buckets: 262144  Batches: 2  Memory Usage: 2081kB
+                                                  Buffers: shared hit=14 read=6344, temp read=148 written=1069
+                                                  ->  Subquery Scan on "п"  (cost=12562.50..17484.38 rows=150000 width=16) (actual time=529.429..529.893 rows=1380.00 loops=1)
+                                                        Buffers: shared hit=14 read=6344, temp read=148 written=1066
+                                                        ->  HashAggregate  (cost=12562.50..15984.38 rows=150000 width=16) (actual time=529.428..529.785 rows=1380.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Planned Partitions: 4  Batches: 1  Memory Usage: 2137kB
+                                                              Buffers: shared hit=14 read=6344, temp read=148 written=1066
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..3750.00 rows=150000 width=8) (actual time=229.712..496.970 rows=150000.00 loops=1)
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=14 read=6344, temp read=148 written=1066
+                                      ->  Hash  (cost=7164.38..7164.38 rows=2000 width=56) (actual time=108.377..108.379 rows=1380.00 loops=1)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 103kB
+                                            Buffers: temp read=756 written=1
+                                            ->  Subquery Scan on "з"  (cost=7104.38..7164.38 rows=2000 width=56) (actual time=107.478..108.171 rows=1380.00 loops=1)
+                                                  Buffers: temp read=756 written=1
+                                                  ->  HashAggregate  (cost=7104.38..7144.38 rows=2000 width=56) (actual time=107.477..108.068 rows=1380.00 loops=1)
+                                                        Group Key: "Даты_заявлений_1"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date
+                                                        Batches: 1  Memory Usage: 721kB
+                                                        Buffers: temp read=756 written=1
+                                                        ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..3746.25 rows=149250 width=32) (actual time=0.030..49.516 rows=135905.00 loops=1)
+                                                              Filter: ("Дата_завершения" IS NOT NULL)
+                                                              Rows Removed by Filter: 14095
+                                                              Storage: Disk  Maximum Storage: 6043kB
+                                                              Buffers: temp read=756 written=1
+                                ->  Hash  (cost=4425.00..4425.00 rows=2000 width=16) (actual time=56.877..56.878 rows=1380.00 loops=1)
+                                      Buckets: 2048  Batches: 1  Memory Usage: 81kB
+                                      Buffers: temp read=756
+                                      ->  Subquery Scan on "н"  (cost=4375.00..4425.00 rows=2000 width=16) (actual time=56.360..56.681 rows=1380.00 loops=1)
+                                            Buffers: temp read=756
+                                            ->  HashAggregate  (cost=4375.00..4405.00 rows=2000 width=16) (actual time=56.358..56.554 rows=1380.00 loops=1)
+                                                  Group Key: "Даты_заявлений_2"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date
+                                                  Batches: 1  Memory Usage: 153kB
+                                                  Buffers: temp read=756
+                                                  ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..4000.00 rows=50000 width=8) (actual time=0.027..41.184 rows=92196.00 loops=1)
+                                                        Filter: (COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн")
+                                                        Rows Removed by Filter: 57804
+                                                        Storage: Disk  Maximum Storage: 6043kB
+                                                        Buffers: temp read=756
+Planning:
+  Buffers: shared hit=7 read=1
+Planning Time: 1.431 ms
+Execution Time: 709.143 ms
+Subquery Scan on "q3до"  (cost=56133.21..56138.84 rows=450 width=317) (actual time=754.202..754.239 rows=120.00 loops=1)
+  Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+  ->  Sort  (cost=56133.21..56134.34 rows=450 width=325) (actual time=754.200..754.216 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=18555.67..23206.30 rows=150000 width=28) (actual time=247.599..429.492 rows=150000.00 loops=1)
+                Hash Cond: ("з_1".id = "ф"."Заявление_id")
+                Buffers: shared hit=23 read=6335, temp read=148 written=311
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.207..83.690 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=13 read=800
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.163..54.530 rows=150000.00 loops=1)
+                            Hash Cond: ("з_1"."Регламент_id" = "р".id)
+                            Buffers: shared hit=12 read=800
+                            ->  Seq Scan on "Заявление" "з_1"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.106..16.927 rows=150000.00 loops=1)
+                                  Buffers: shared hit=11 read=800
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.045..0.046 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.019..0.026 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.037..0.038 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.016..0.024 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=17352.79..17352.79 rows=95710 width=12) (actual time=247.057..247.058 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared hit=10 read=5535, temp read=148 written=311
+                      ->  Subquery Scan on "ф"  (cost=15438.59..17352.79 rows=95710 width=12) (actual time=171.178..219.853 rows=135905.00 loops=1)
+                            Buffers: shared hit=10 read=5535, temp read=148 written=311
+                            ->  HashAggregate  (cost=15438.59..16395.69 rows=95710 width=12) (actual time=171.176..207.554 rows=135905.00 loops=1)
+                                  Group Key: "Событие_статуса"."Заявление_id"
+                                  Batches: 5  Memory Usage: 8249kB  Disk Usage: 1640kB
+                                  Buffers: shared hit=10 read=5535, temp read=148 written=311
+                                  ->  Seq Scan on "Событие_статуса"  (cost=0.00..14743.66 rows=138986 width=12) (actual time=110.490..134.895 rows=135905.00 loops=1)
+                                        Filter: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                        Rows Removed by Filter: 599988
+                                        Buffers: shared hit=10 read=5535
+        ->  WindowAgg  (cost=32880.15..32907.08 rows=450 width=325) (actual time=753.132..753.934 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+              ->  WindowAgg  (cost=32880.11..32892.45 rows=450 width=221) (actual time=753.095..753.412 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+                    ->  Sort  (cost=32880.08..32881.20 rows=450 width=93) (actual time=753.064..753.084 rows=120.00 loops=1)
+                          Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                          Sort Method: quicksort  Memory: 35kB
+                          Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+                          ->  Hash Left Join  (cost=32116.75..32860.25 rows=450 width=93) (actual time=742.795..752.983 rows=120.00 loops=1)
+                                Hash Cond: (("в".id = "н"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "н"."Месяц"))
+                                Buffers: shared hit=24 read=6335, temp read=1665 written=1072
+                                ->  Hash Left Join  (cost=27661.75..28402.88 rows=450 width=85) (actual time=679.323..689.436 rows=120.00 loops=1)
+                                      Hash Cond: (("в".id = "з"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "з"."Месяц"))
+                                      Buffers: shared hit=24 read=6335, temp read=909 written=1072
+                                      ->  Hash Left Join  (cost=20467.38..21206.15 rows=450 width=37) (actual time=563.402..573.431 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=24 read=6335, temp read=153 written=1071
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.035..0.135 rows=120.00 loops=1)
+                                                  Buffers: shared hit=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.008..0.028 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.007..0.020 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.002..0.005 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.023..0.035 rows=10.00 loops=1)
+                                                              Buffers: shared hit=1
+                                            ->  Hash  (cost=17484.38..17484.38 rows=150000 width=16) (actual time=562.643..562.644 rows=1380.00 loops=1)
+                                                  Buckets: 262144  Batches: 2  Memory Usage: 2081kB
+                                                  Buffers: shared hit=23 read=6335, temp read=148 written=1069
+                                                  ->  Subquery Scan on "п"  (cost=12562.50..17484.38 rows=150000 width=16) (actual time=560.225..561.209 rows=1380.00 loops=1)
+                                                        Buffers: shared hit=23 read=6335, temp read=148 written=1066
+                                                        ->  HashAggregate  (cost=12562.50..15984.38 rows=150000 width=16) (actual time=560.223..560.960 rows=1380.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Planned Partitions: 4  Batches: 1  Memory Usage: 2137kB
+                                                              Buffers: shared hit=23 read=6335, temp read=148 written=1066
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..3750.00 rows=150000 width=8) (actual time=247.607..525.408 rows=150000.00 loops=1)
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=23 read=6335, temp read=148 written=1066
+                                      ->  Hash  (cost=7164.38..7164.38 rows=2000 width=56) (actual time=115.899..115.900 rows=1380.00 loops=1)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 103kB
+                                            Buffers: temp read=756 written=1
+                                            ->  Subquery Scan on "з"  (cost=7104.38..7164.38 rows=2000 width=56) (actual time=114.539..115.571 rows=1380.00 loops=1)
+                                                  Buffers: temp read=756 written=1
+                                                  ->  HashAggregate  (cost=7104.38..7144.38 rows=2000 width=56) (actual time=114.537..115.410 rows=1380.00 loops=1)
+                                                        Group Key: "Даты_заявлений_1"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date
+                                                        Batches: 1  Memory Usage: 721kB
+                                                        Buffers: temp read=756 written=1
+                                                        ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..3746.25 rows=149250 width=32) (actual time=0.051..52.488 rows=135905.00 loops=1)
+                                                              Filter: ("Дата_завершения" IS NOT NULL)
+                                                              Rows Removed by Filter: 14095
+                                                              Storage: Disk  Maximum Storage: 6043kB
+                                                              Buffers: temp read=756 written=1
+                                ->  Hash  (cost=4425.00..4425.00 rows=2000 width=16) (actual time=63.448..63.449 rows=1380.00 loops=1)
+                                      Buckets: 2048  Batches: 1  Memory Usage: 81kB
+                                      Buffers: temp read=756
+                                      ->  Subquery Scan on "н"  (cost=4375.00..4425.00 rows=2000 width=16) (actual time=62.982..63.258 rows=1380.00 loops=1)
+                                            Buffers: temp read=756
+                                            ->  HashAggregate  (cost=4375.00..4405.00 rows=2000 width=16) (actual time=62.980..63.154 rows=1380.00 loops=1)
+                                                  Group Key: "Даты_заявлений_2"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date
+                                                  Batches: 1  Memory Usage: 153kB
+                                                  Buffers: temp read=756
+                                                  ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..4000.00 rows=50000 width=8) (actual time=0.032..45.982 rows=92196.00 loops=1)
+                                                        Filter: (COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн")
+                                                        Rows Removed by Filter: 57804
+                                                        Storage: Disk  Maximum Storage: 6043kB
+                                                        Buffers: temp read=756
+Planning:
+  Buffers: shared hit=8
+Planning Time: 1.164 ms
+Execution Time: 764.252 ms
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+№1 после
+CREATE VIEW
+Subquery Scan on "q1после"  (cost=112183.36..112184.75 rows=111 width=132) (actual time=43.790..43.809 rows=100.00 loops=1)
+  Buffers: shared hit=50768 read=253 written=21
+  ->  Sort  (cost=112183.36..112183.64 rows=111 width=140) (actual time=43.789..43.797 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=50768 read=253 written=21
+        ->  HashAggregate  (cost=112150.43..112179.59 rows=111 width=140) (actual time=43.633..43.739 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=50768 read=253 written=21
+              ->  Nested Loop Left Join  (cost=8.57..111657.49 rows=13145 width=64) (actual time=0.202..34.368 rows=13140.00 loops=1)
+                    Buffers: shared hit=50768 read=253 written=21
+                    ->  Hash Join  (cost=8.15..615.10 rows=13145 width=60) (actual time=0.129..10.949 rows=13140.00 loops=1)
+                          Hash Cond: ("у"."Ведомство_id" = "в".id)
+                          Buffers: shared hit=5 read=109 written=10
+                          ->  Hash Join  (cost=6.93..564.75 rows=13145 width=39) (actual time=0.108..8.495 rows=13140.00 loops=1)
+                                Hash Cond: ("р"."Услуга_id" = "у".id)
+                                Buffers: shared hit=4 read=109 written=10
+                                ->  Hash Join  (cost=3.68..525.54 rows=13145 width=20) (actual time=0.080..5.986 rows=13140.00 loops=1)
+                                      Hash Cond: ("з"."Регламент_id" = "р".id)
+                                      Buffers: shared hit=3 read=109 written=10
+                                      ->  Index Scan using submitted_idx on "Заявление" "з"  (cost=0.43..486.33 rows=13145 width=16) (actual time=0.051..3.112 rows=13140.00 loops=1)
+                                            Index Cond: (("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)) AND ("Дата_и_время_подачи" <= CURRENT_TIMESTAMP))
+                                            Index Searches: 1
+                                            Buffers: shared hit=2 read=109 written=10
+                                      ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.025..0.025 rows=100.00 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.006..0.014 rows=100.00 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.025..0.026 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.005..0.012 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.016..0.017 rows=10.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.011..0.013 rows=10.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Limit  (cost=0.42..8.44 rows=1 width=8) (actual time=0.001..0.002 rows=0.87 loops=13140)
+                          Buffers: shared hit=50763 read=144 written=11
+                          ->  Index Only Scan using finish_idx on "Событие_статуса"  (cost=0.42..8.44 rows=1 width=8) (actual time=0.001..0.001 rows=0.87 loops=13140)
+                                Index Cond: ("Заявление_id" = "з".id)
+                                Heap Fetches: 11487
+                                Index Searches: 13140
+                                Buffers: shared hit=50763 read=144 written=11
+Planning:
+  Buffers: shared hit=77 read=23 written=9
+Planning Time: 2.207 ms
+Execution Time: 44.004 ms
+Subquery Scan on "q1после"  (cost=112183.36..112184.75 rows=111 width=132) (actual time=65.278..65.307 rows=100.00 loops=1)
+  Buffers: shared hit=50770 read=251
+  ->  Sort  (cost=112183.36..112183.64 rows=111 width=140) (actual time=65.276..65.288 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=50770 read=251
+        ->  HashAggregate  (cost=112150.43..112179.59 rows=111 width=140) (actual time=65.024..65.195 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=50770 read=251
+              ->  Nested Loop Left Join  (cost=8.57..111657.49 rows=13145 width=64) (actual time=0.175..51.063 rows=13140.00 loops=1)
+                    Buffers: shared hit=50770 read=251
+                    ->  Hash Join  (cost=8.15..615.10 rows=13145 width=60) (actual time=0.124..15.945 rows=13140.00 loops=1)
+                          Hash Cond: ("у"."Ведомство_id" = "в".id)
+                          Buffers: shared hit=5 read=109
+                          ->  Hash Join  (cost=6.93..564.75 rows=13145 width=39) (actual time=0.102..12.349 rows=13140.00 loops=1)
+                                Hash Cond: ("р"."Услуга_id" = "у".id)
+                                Buffers: shared hit=4 read=109
+                                ->  Hash Join  (cost=3.68..525.54 rows=13145 width=20) (actual time=0.076..8.523 rows=13140.00 loops=1)
+                                      Hash Cond: ("з"."Регламент_id" = "р".id)
+                                      Buffers: shared hit=3 read=109
+                                      ->  Index Scan using submitted_idx on "Заявление" "з"  (cost=0.43..486.33 rows=13145 width=16) (actual time=0.046..4.161 rows=13140.00 loops=1)
+                                            Index Cond: (("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)) AND ("Дата_и_время_подачи" <= CURRENT_TIMESTAMP))
+                                            Index Searches: 1
+                                            Buffers: shared hit=2 read=109
+                                      ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.024..0.025 rows=100.00 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.007..0.014 rows=100.00 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.022..0.023 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.005..0.012 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.018..0.019 rows=10.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.014..0.015 rows=10.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Limit  (cost=0.42..8.44 rows=1 width=8) (actual time=0.002..0.002 rows=0.87 loops=13140)
+                          Buffers: shared hit=50765 read=142
+                          ->  Index Only Scan using finish_idx on "Событие_статуса"  (cost=0.42..8.44 rows=1 width=8) (actual time=0.002..0.002 rows=0.87 loops=13140)
+                                Index Cond: ("Заявление_id" = "з".id)
+                                Heap Fetches: 11487
+                                Index Searches: 13140
+                                Buffers: shared hit=50765 read=142
+Planning:
+  Buffers: shared hit=8 read=8
+Planning Time: 0.617 ms
+Execution Time: 65.417 ms
+Subquery Scan on "q1после"  (cost=112183.36..112184.75 rows=111 width=132) (actual time=50.234..50.252 rows=100.00 loops=1)
+  Buffers: shared hit=50770 read=251
+  ->  Sort  (cost=112183.36..112183.64 rows=111 width=140) (actual time=50.233..50.239 rows=100.00 loops=1)
+        Sort Key: (round((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric), 2)) DESC, (count(*)) DESC, "в".id, "у".id
+        Sort Method: quicksort  Memory: 35kB
+        Buffers: shared hit=50770 read=251
+        ->  HashAggregate  (cost=112150.43..112179.59 rows=111 width=140) (actual time=50.091..50.183 rows=100.00 loops=1)
+              Group Key: "в".id, "у".id
+              Filter: ((count(*) >= 10) AND ((((count(*) FILTER (WHERE (COALESCE("Событие_статуса"."Дата_и_время_события", CURRENT_TIMESTAMP) > ("з"."Дата_и_время_подачи" + (("р"."Срок_оказания_дней")::double precision * '1 day'::interval)))))::numeric * 100.0) / (count(*))::numeric) > '20'::numeric))
+              Batches: 1  Memory Usage: 97kB
+              Buffers: shared hit=50770 read=251
+              ->  Nested Loop Left Join  (cost=8.57..111657.49 rows=13145 width=64) (actual time=0.252..39.061 rows=13140.00 loops=1)
+                    Buffers: shared hit=50770 read=251
+                    ->  Hash Join  (cost=8.15..615.10 rows=13145 width=60) (actual time=0.205..12.200 rows=13140.00 loops=1)
+                          Hash Cond: ("у"."Ведомство_id" = "в".id)
+                          Buffers: shared hit=5 read=109
+                          ->  Hash Join  (cost=6.93..564.75 rows=13145 width=39) (actual time=0.172..9.399 rows=13140.00 loops=1)
+                                Hash Cond: ("р"."Услуга_id" = "у".id)
+                                Buffers: shared hit=4 read=109
+                                ->  Hash Join  (cost=3.68..525.54 rows=13145 width=20) (actual time=0.105..6.490 rows=13140.00 loops=1)
+                                      Hash Cond: ("з"."Регламент_id" = "р".id)
+                                      Buffers: shared hit=3 read=109
+                                      ->  Index Scan using submitted_idx on "Заявление" "з"  (cost=0.43..486.33 rows=13145 width=16) (actual time=0.057..3.204 rows=13140.00 loops=1)
+                                            Index Cond: (("Дата_и_время_подачи" >= (CURRENT_TIMESTAMP - '1 year'::interval)) AND ("Дата_и_время_подачи" <= CURRENT_TIMESTAMP))
+                                            Index Searches: 1
+                                            Buffers: shared hit=2 read=109
+                                      ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.041..0.042 rows=100.00 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.009..0.022 rows=100.00 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Hash  (cost=2.00..2.00 rows=100 width=23) (actual time=0.051..0.051 rows=100.00 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=23) (actual time=0.008..0.028 rows=100.00 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=1.10..1.10 rows=10 width=25) (actual time=0.029..0.029 rows=10.00 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.019..0.021 rows=10.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Limit  (cost=0.42..8.44 rows=1 width=8) (actual time=0.002..0.002 rows=0.87 loops=13140)
+                          Buffers: shared hit=50765 read=142
+                          ->  Index Only Scan using finish_idx on "Событие_статуса"  (cost=0.42..8.44 rows=1 width=8) (actual time=0.002..0.002 rows=0.87 loops=13140)
+                                Index Cond: ("Заявление_id" = "з".id)
+                                Heap Fetches: 11487
+                                Index Searches: 13140
+                                Buffers: shared hit=50765 read=142
+Planning:
+  Buffers: shared hit=8 read=8
+Planning Time: 0.918 ms
+Execution Time: 50.369 ms
+№3 после
+CREATE VIEW
+Subquery Scan on "q3после"  (cost=52078.19..52079.69 rows=120 width=317) (actual time=591.457..591.489 rows=120.00 loops=1)
+  Buffers: shared hit=5 read=2466 written=22, temp read=1946 written=1191
+  ->  Sort  (cost=52078.19..52078.49 rows=120 width=325) (actual time=591.456..591.469 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=5 read=2466 written=22, temp read=1946 written=1191
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=26740.59..31391.22 rows=150000 width=28) (actual time=125.288..309.298 rows=150000.00 loops=1)
+                Hash Cond: ("з".id = "ф"."Заявление_id")
+                Buffers: shared hit=5 read=2465 written=22, temp read=434 written=435
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.139..93.340 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=2 read=811
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.102..61.057 rows=150000.00 loops=1)
+                            Hash Cond: ("з"."Регламент_id" = "р".id)
+                            Buffers: shared hit=1 read=811
+                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.063..19.592 rows=150000.00 loops=1)
+                                  Buffers: shared read=811
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.034..0.035 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.010..0.018 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.034..0.034 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.014..0.022 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=25555.66..25555.66 rows=94274 width=12) (actual time=124.871..124.873 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared hit=3 read=1654 written=22, temp read=434 written=435
+                      ->  Subquery Scan on "ф"  (cost=23934.80..25555.66 rows=94274 width=12) (actual time=51.126..96.802 rows=135905.00 loops=1)
+                            Buffers: shared hit=3 read=1654 written=22, temp read=434 written=435
+                            ->  Unique  (cost=23934.80..24612.92 rows=94274 width=12) (actual time=51.123..80.964 rows=135905.00 loops=1)
+                                  Buffers: shared hit=3 read=1654 written=22, temp read=434 written=435
+                                  ->  Sort  (cost=23934.80..24273.86 rows=135625 width=12) (actual time=51.121..62.725 rows=135905.00 loops=1)
+                                        Sort Key: "Событие_статуса"."Заявление_id", "Событие_статуса"."Дата_и_время_события"
+                                        Sort Method: external merge  Disk: 3472kB
+                                        Buffers: shared hit=3 read=1654 written=22, temp read=434 written=435
+                                        ->  Bitmap Heap Scan on "Событие_статуса"  (cost=2812.45..10052.76 rows=135625 width=12) (actual time=9.992..29.143 rows=135905.00 loops=1)
+                                              Recheck Cond: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                              Heap Blocks: exact=1134
+                                              Buffers: shared hit=3 read=1654 written=22
+                                              ->  Bitmap Index Scan on finish_idx  (cost=0.00..2778.55 rows=135625 width=0) (actual time=9.744..9.744 rows=135905.00 loops=1)
+                                                    Index Searches: 1
+                                                    Buffers: shared hit=3 read=520 written=22
+        ->  WindowAgg  (cost=20625.28..20682.82 rows=120 width=325) (actual time=585.031..591.246 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=5 read=2466 written=22, temp read=1946 written=1191
+              ->  WindowAgg  (cost=20624.80..20678.92 rows=120 width=221) (actual time=584.967..590.987 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=5 read=2466 written=22, temp read=1946 written=1191
+                    ->  Merge Left Join  (cost=20624.35..20675.92 rows=120 width=93) (actual time=584.877..590.815 rows=120.00 loops=1)
+                          Merge Cond: (("в".id = "Даты_заявлений_2"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)))
+                          Buffers: shared hit=5 read=2466 written=22, temp read=1946 written=1191
+                          ->  Merge Left Join  (cost=13488.14..13529.55 rows=120 width=85) (actual time=533.379..538.313 rows=120.00 loops=1)
+                                Merge Cond: (("в".id = "Даты_заявлений_1"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)))
+                                Buffers: shared hit=5 read=2466 written=22, temp read=1190 written=1191
+                                ->  Sort  (cost=7073.82..7074.12 rows=120 width=37) (actual time=465.865..465.877 rows=120.00 loops=1)
+                                      Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                                      Sort Method: quicksort  Memory: 31kB
+                                      Buffers: shared hit=5 read=2466 written=22, temp read=434 written=1190
+                                      ->  Hash Left Join  (cost=7065.90..7069.67 rows=120 width=37) (actual time=465.777..465.826 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=5 read=2466 written=22, temp read=434 written=1190
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.104..0.135 rows=120.00 loops=1)
+                                                  Buffers: shared read=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.005..0.013 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.004..0.009 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.008..0.009 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared read=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.094..0.096 rows=10.00 loops=1)
+                                                              Buffers: shared read=1
+                                            ->  Hash  (cost=6868.50..6868.50 rows=13160 width=16) (actual time=465.621..465.622 rows=120.00 loops=1)
+                                                  Buckets: 16384  Batches: 1  Memory Usage: 134kB
+                                                  Buffers: shared hit=5 read=2465 written=22, temp read=434 written=1190
+                                                  ->  Subquery Scan on "п"  (cost=6539.50..6868.50 rows=13160 width=16) (actual time=465.528..465.576 rows=120.00 loops=1)
+                                                        Buffers: shared hit=5 read=2465 written=22, temp read=434 written=1190
+                                                        ->  HashAggregate  (cost=6539.50..6736.90 rows=13160 width=16) (actual time=465.527..465.566 rows=120.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Batches: 1  Memory Usage: 289kB
+                                                              Buffers: shared hit=5 read=2465 written=22, temp read=434 written=1190
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..6440.80 rows=13160 width=8) (actual time=126.394..461.247 rows=13140.00 loops=1)
+                                                                    Filter: (("Дата_подачи" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_подачи" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                                    Rows Removed by Filter: 136860
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=5 read=2465 written=22, temp read=434 written=1190
+                                ->  GroupAggregate  (cost=6414.33..6445.46 rows=624 width=56) (actual time=67.509..72.385 rows=120.00 loops=1)
+                                      Group Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                      Buffers: temp read=756 written=1
+                                      ->  Sort  (cost=6414.33..6416.19 rows=746 width=32) (actual time=67.455..68.052 rows=11944.00 loops=1)
+                                            Sort Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                            Sort Method: quicksort  Memory: 944kB
+                                            Buffers: temp read=756 written=1
+                                            ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..6378.73 rows=746 width=32) (actual time=0.108..64.610 rows=11944.00 loops=1)
+                                                  Filter: (("Дата_завершения" IS NOT NULL) AND ("Дата_завершения" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_завершения" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                  Rows Removed by Filter: 138056
+                                                  Storage: Disk  Maximum Storage: 6043kB
+                                                  Buffers: temp read=756 written=1
+                          ->  GroupAggregate  (cost=7136.21..7142.23 rows=235 width=16) (actual time=51.494..52.464 rows=120.00 loops=1)
+                                Group Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                Buffers: temp read=756
+                                ->  Sort  (cost=7136.21..7136.83 rows=250 width=8) (actual time=51.479..51.814 rows=8096.00 loops=1)
+                                      Sort Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                      Sort Method: quicksort  Memory: 382kB
+                                      Buffers: temp read=756
+                                      ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..7126.25 rows=250 width=8) (actual time=0.132..50.002 rows=8096.00 loops=1)
+                                            Filter: ((COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн") AND ("Дедлайн" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дедлайн" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                            Rows Removed by Filter: 141904
+                                            Storage: Disk  Maximum Storage: 6043kB
+                                            Buffers: temp read=756
+Planning:
+  Buffers: shared hit=29 read=6
+Planning Time: 0.861 ms
+Execution Time: 598.352 ms
+Subquery Scan on "q3после"  (cost=52078.19..52079.69 rows=120 width=317) (actual time=470.218..470.304 rows=120.00 loops=1)
+  Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+  ->  Sort  (cost=52078.19..52078.49 rows=120 width=325) (actual time=470.216..470.257 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=26740.59..31391.22 rows=150000 width=28) (actual time=115.016..240.653 rows=150000.00 loops=1)
+                Hash Cond: ("з".id = "ф"."Заявление_id")
+                Buffers: shared hit=2 read=2468, temp read=434 written=435
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.257..62.514 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=2 read=811
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.226..40.351 rows=150000.00 loops=1)
+                            Hash Cond: ("з"."Регламент_id" = "р".id)
+                            Buffers: shared hit=1 read=811
+                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.182..12.072 rows=150000.00 loops=1)
+                                  Buffers: shared read=811
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.037..0.038 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.012..0.020 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.027..0.028 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.007..0.014 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=25555.66..25555.66 rows=94274 width=12) (actual time=114.421..114.424 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared read=1657, temp read=434 written=435
+                      ->  Subquery Scan on "ф"  (cost=23934.80..25555.66 rows=94274 width=12) (actual time=52.239..90.667 rows=135905.00 loops=1)
+                            Buffers: shared read=1657, temp read=434 written=435
+                            ->  Unique  (cost=23934.80..24612.92 rows=94274 width=12) (actual time=52.237..77.376 rows=135905.00 loops=1)
+                                  Buffers: shared read=1657, temp read=434 written=435
+                                  ->  Sort  (cost=23934.80..24273.86 rows=135625 width=12) (actual time=52.234..61.906 rows=135905.00 loops=1)
+                                        Sort Key: "Событие_статуса"."Заявление_id", "Событие_статуса"."Дата_и_время_события"
+                                        Sort Method: external merge  Disk: 3472kB
+                                        Buffers: shared read=1657, temp read=434 written=435
+                                        ->  Bitmap Heap Scan on "Событие_статуса"  (cost=2812.45..10052.76 rows=135625 width=12) (actual time=7.360..28.885 rows=135905.00 loops=1)
+                                              Recheck Cond: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                              Heap Blocks: exact=1134
+                                              Buffers: shared read=1657
+                                              ->  Bitmap Index Scan on finish_idx  (cost=0.00..2778.55 rows=135625 width=0) (actual time=7.034..7.034 rows=135905.00 loops=1)
+                                                    Index Searches: 1
+                                                    Buffers: shared read=523
+        ->  WindowAgg  (cost=20625.28..20682.82 rows=120 width=325) (actual time=463.128..470.025 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+              ->  WindowAgg  (cost=20624.80..20678.92 rows=120 width=221) (actual time=463.064..469.671 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+                    ->  Merge Left Join  (cost=20624.35..20675.92 rows=120 width=93) (actual time=462.974..469.462 rows=120.00 loops=1)
+                          Merge Cond: (("в".id = "Даты_заявлений_2"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)))
+                          Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+                          ->  Merge Left Join  (cost=13488.14..13529.55 rows=120 width=85) (actual time=411.663..417.009 rows=120.00 loops=1)
+                                Merge Cond: (("в".id = "Даты_заявлений_1"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)))
+                                Buffers: shared hit=3 read=2468, temp read=1190 written=1191
+                                ->  Sort  (cost=7073.82..7074.12 rows=120 width=37) (actual time=346.600..346.632 rows=120.00 loops=1)
+                                      Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                                      Sort Method: quicksort  Memory: 31kB
+                                      Buffers: shared hit=3 read=2468, temp read=434 written=1190
+                                      ->  Hash Left Join  (cost=7065.90..7069.67 rows=120 width=37) (actual time=346.509..346.578 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=3 read=2468, temp read=434 written=1190
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.022..0.053 rows=120.00 loops=1)
+                                                  Buffers: shared hit=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.004..0.012 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.003..0.009 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.000..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.001..0.002 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.015..0.017 rows=10.00 loops=1)
+                                                              Buffers: shared hit=1
+                                            ->  Hash  (cost=6868.50..6868.50 rows=13160 width=16) (actual time=346.446..346.448 rows=120.00 loops=1)
+                                                  Buckets: 16384  Batches: 1  Memory Usage: 134kB
+                                                  Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                  ->  Subquery Scan on "п"  (cost=6539.50..6868.50 rows=13160 width=16) (actual time=346.354..346.409 rows=120.00 loops=1)
+                                                        Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                        ->  HashAggregate  (cost=6539.50..6736.90 rows=13160 width=16) (actual time=346.353..346.401 rows=120.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Batches: 1  Memory Usage: 289kB
+                                                              Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..6440.80 rows=13160 width=8) (actual time=115.738..343.902 rows=13140.00 loops=1)
+                                                                    Filter: (("Дата_подачи" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_подачи" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                                    Rows Removed by Filter: 136860
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                ->  GroupAggregate  (cost=6414.33..6445.46 rows=624 width=56) (actual time=65.057..70.311 rows=120.00 loops=1)
+                                      Group Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                      Buffers: temp read=756 written=1
+                                      ->  Sort  (cost=6414.33..6416.19 rows=746 width=32) (actual time=64.967..65.640 rows=11944.00 loops=1)
+                                            Sort Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                            Sort Method: quicksort  Memory: 944kB
+                                            Buffers: temp read=756 written=1
+                                            ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..6378.73 rows=746 width=32) (actual time=0.135..62.416 rows=11944.00 loops=1)
+                                                  Filter: (("Дата_завершения" IS NOT NULL) AND ("Дата_завершения" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_завершения" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                  Rows Removed by Filter: 138056
+                                                  Storage: Disk  Maximum Storage: 6043kB
+                                                  Buffers: temp read=756 written=1
+                          ->  GroupAggregate  (cost=7136.21..7142.23 rows=235 width=16) (actual time=51.306..52.409 rows=120.00 loops=1)
+                                Group Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                Buffers: temp read=756
+                                ->  Sort  (cost=7136.21..7136.83 rows=250 width=8) (actual time=51.291..51.710 rows=8096.00 loops=1)
+                                      Sort Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                      Sort Method: quicksort  Memory: 382kB
+                                      Buffers: temp read=756
+                                      ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..7126.25 rows=250 width=8) (actual time=0.165..49.780 rows=8096.00 loops=1)
+                                            Filter: ((COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн") AND ("Дедлайн" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дедлайн" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                            Rows Removed by Filter: 141904
+                                            Storage: Disk  Maximum Storage: 6043kB
+                                            Buffers: temp read=756
+Planning:
+  Buffers: shared hit=4 read=4
+Planning Time: 0.888 ms
+Execution Time: 475.441 ms
+Subquery Scan on "q3после"  (cost=52078.19..52079.69 rows=120 width=317) (actual time=500.568..500.620 rows=120.00 loops=1)
+  Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+  ->  Sort  (cost=52078.19..52078.49 rows=120 width=325) (actual time=500.565..500.595 rows=120.00 loops=1)
+        Sort Key: "в"."Наименование", "в".id, (to_char(((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date))::timestamp with time zone, 'YYYY-MM'::text))
+        Sort Method: quicksort  Memory: 41kB
+        Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+        CTE Даты_заявлений
+          ->  Hash Left Join  (cost=26740.59..31391.22 rows=150000 width=28) (actual time=105.300..246.371 rows=150000.00 loops=1)
+                Hash Cond: ("з".id = "ф"."Заявление_id")
+                Buffers: shared hit=2 read=2468, temp read=434 written=435
+                ->  Hash Join  (cost=6.50..3138.38 rows=150000 width=20) (actual time=0.320..70.686 rows=150000.00 loops=1)
+                      Hash Cond: ("р"."Услуга_id" = "у".id)
+                      Buffers: shared hit=2 read=811
+                      ->  Hash Join  (cost=3.25..2724.69 rows=150000 width=20) (actual time=0.281..45.993 rows=150000.00 loops=1)
+                            Hash Cond: ("з"."Регламент_id" = "р".id)
+                            Buffers: shared hit=1 read=811
+                            ->  Seq Scan on "Заявление" "з"  (cost=0.00..2311.00 rows=150000 width=16) (actual time=0.215..14.427 rows=150000.00 loops=1)
+                                  Buffers: shared read=811
+                            ->  Hash  (cost=2.00..2.00 rows=100 width=12) (actual time=0.056..0.058 rows=100.00 loops=1)
+                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                  Buffers: shared hit=1
+                                  ->  Seq Scan on "Регламент" "р"  (cost=0.00..2.00 rows=100 width=12) (actual time=0.025..0.033 rows=100.00 loops=1)
+                                        Buffers: shared hit=1
+                      ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.034..0.036 rows=100.00 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=1
+                            ->  Seq Scan on "Услуга" "у"  (cost=0.00..2.00 rows=100 width=8) (actual time=0.011..0.020 rows=100.00 loops=1)
+                                  Buffers: shared hit=1
+                ->  Hash  (cost=25555.66..25555.66 rows=94274 width=12) (actual time=104.684..104.689 rows=135905.00 loops=1)
+                      Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 7888kB
+                      Buffers: shared read=1657, temp read=434 written=435
+                      ->  Subquery Scan on "ф"  (cost=23934.80..25555.66 rows=94274 width=12) (actual time=44.380..81.594 rows=135905.00 loops=1)
+                            Buffers: shared read=1657, temp read=434 written=435
+                            ->  Unique  (cost=23934.80..24612.92 rows=94274 width=12) (actual time=44.378..68.700 rows=135905.00 loops=1)
+                                  Buffers: shared read=1657, temp read=434 written=435
+                                  ->  Sort  (cost=23934.80..24273.86 rows=135625 width=12) (actual time=44.376..53.861 rows=135905.00 loops=1)
+                                        Sort Key: "Событие_статуса"."Заявление_id", "Событие_статуса"."Дата_и_время_события"
+                                        Sort Method: external merge  Disk: 3472kB
+                                        Buffers: shared read=1657, temp read=434 written=435
+                                        ->  Bitmap Heap Scan on "Событие_статуса"  (cost=2812.45..10052.76 rows=135625 width=12) (actual time=7.522..25.035 rows=135905.00 loops=1)
+                                              Recheck Cond: ("Статус_в" = ANY ('{Одобрено,Отказано}'::text[]))
+                                              Heap Blocks: exact=1134
+                                              Buffers: shared read=1657
+                                              ->  Bitmap Index Scan on finish_idx  (cost=0.00..2778.55 rows=135625 width=0) (actual time=7.318..7.319 rows=135905.00 loops=1)
+                                                    Index Searches: 1
+                                                    Buffers: shared read=523
+        ->  WindowAgg  (cost=20625.28..20682.82 rows=120 width=325) (actual time=494.044..500.351 rows=120.00 loops=1)
+              Window: "три_месяца" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN '2'::bigint PRECEDING AND CURRENT ROW)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+              ->  WindowAgg  (cost=20624.80..20678.92 rows=120 width=221) (actual time=493.958..500.081 rows=120.00 loops=1)
+                    Window: "накопление" AS (PARTITION BY "в".id ORDER BY (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+                    ->  Merge Left Join  (cost=20624.35..20675.92 rows=120 width=93) (actual time=493.864..499.913 rows=120.00 loops=1)
+                          Merge Cond: (("в".id = "Даты_заявлений_2"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)))
+                          Buffers: shared hit=3 read=2468, temp read=1946 written=1191
+                          ->  Merge Left Join  (cost=13488.14..13529.55 rows=120 width=85) (actual time=433.209..438.245 rows=120.00 loops=1)
+                                Merge Cond: (("в".id = "Даты_заявлений_1"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)))
+                                Buffers: shared hit=3 read=2468, temp read=1190 written=1191
+                                ->  Sort  (cost=7073.82..7074.12 rows=120 width=37) (actual time=363.979..363.998 rows=120.00 loops=1)
+                                      Sort Key: "в".id, (((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date)
+                                      Sort Method: quicksort  Memory: 31kB
+                                      Buffers: shared hit=3 read=2468, temp read=434 written=1190
+                                      ->  Hash Left Join  (cost=7065.90..7069.67 rows=120 width=37) (actual time=363.880..363.940 rows=120.00 loops=1)
+                                            Hash Cond: (("в".id = "п"."Ведомство_id") AND ((((generate_series((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval), (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 mon'::interval), '1 mon'::interval)))::date) = "п"."Месяц"))
+                                            Buffers: shared hit=3 read=2468, temp read=434 written=1190
+                                            ->  Nested Loop  (cost=0.00..3.14 rows=120 width=29) (actual time=0.044..0.080 rows=120.00 loops=1)
+                                                  Buffers: shared hit=1
+                                                  ->  Result  (cost=0.00..0.52 rows=12 width=4) (actual time=0.007..0.017 rows=12.00 loops=1)
+                                                        ->  ProjectSet  (cost=0.00..0.10 rows=12 width=8) (actual time=0.006..0.012 rows=12.00 loops=1)
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.001..0.001 rows=1.00 loops=1)
+                                                  ->  Materialize  (cost=0.00..1.15 rows=10 width=25) (actual time=0.003..0.004 rows=10.00 loops=12)
+                                                        Storage: Memory  Maximum Storage: 17kB
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on "Ведомство" "в"  (cost=0.00..1.10 rows=10 width=25) (actual time=0.030..0.032 rows=10.00 loops=1)
+                                                              Buffers: shared hit=1
+                                            ->  Hash  (cost=6868.50..6868.50 rows=13160 width=16) (actual time=363.764..363.768 rows=120.00 loops=1)
+                                                  Buckets: 16384  Batches: 1  Memory Usage: 134kB
+                                                  Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                  ->  Subquery Scan on "п"  (cost=6539.50..6868.50 rows=13160 width=16) (actual time=363.676..363.728 rows=120.00 loops=1)
+                                                        Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                        ->  HashAggregate  (cost=6539.50..6736.90 rows=13160 width=16) (actual time=363.674..363.714 rows=120.00 loops=1)
+                                                              Group Key: "Даты_заявлений"."Ведомство_id", (date_trunc('month'::text, "Даты_заявлений"."Дата_подачи"))::date
+                                                              Batches: 1  Memory Usage: 289kB
+                                                              Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                                              ->  CTE Scan on "Даты_заявлений"  (cost=0.00..6440.80 rows=13160 width=8) (actual time=106.001..361.397 rows=13140.00 loops=1)
+                                                                    Filter: (("Дата_подачи" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_подачи" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                                    Rows Removed by Filter: 136860
+                                                                    Storage: Disk  Maximum Storage: 6043kB
+                                                                    Buffers: shared hit=2 read=2468, temp read=434 written=1190
+                                ->  GroupAggregate  (cost=6414.33..6445.46 rows=624 width=56) (actual time=69.224..74.199 rows=120.00 loops=1)
+                                      Group Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                      Buffers: temp read=756 written=1
+                                      ->  Sort  (cost=6414.33..6416.19 rows=746 width=32) (actual time=69.169..69.801 rows=11944.00 loops=1)
+                                            Sort Key: "Даты_заявлений_1"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_1"."Дата_завершения"))::date)
+                                            Sort Method: quicksort  Memory: 944kB
+                                            Buffers: temp read=756 written=1
+                                            ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_1"  (cost=0.00..6378.73 rows=746 width=32) (actual time=0.133..66.393 rows=11944.00 loops=1)
+                                                  Filter: (("Дата_завершения" IS NOT NULL) AND ("Дата_завершения" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дата_завершения" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                                  Rows Removed by Filter: 138056
+                                                  Storage: Disk  Maximum Storage: 6043kB
+                                                  Buffers: temp read=756 written=1
+                          ->  GroupAggregate  (cost=7136.21..7142.23 rows=235 width=16) (actual time=60.651..61.631 rows=120.00 loops=1)
+                                Group Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                Buffers: temp read=756
+                                ->  Sort  (cost=7136.21..7136.83 rows=250 width=8) (actual time=60.633..60.952 rows=8096.00 loops=1)
+                                      Sort Key: "Даты_заявлений_2"."Ведомство_id", ((date_trunc('month'::text, "Даты_заявлений_2"."Дедлайн"))::date)
+                                      Sort Method: quicksort  Memory: 382kB
+                                      Buffers: temp read=756
+                                      ->  CTE Scan on "Даты_заявлений" "Даты_заявлений_2"  (cost=0.00..7126.25 rows=250 width=8) (actual time=0.146..59.119 rows=8096.00 loops=1)
+                                            Filter: ((COALESCE("Дата_завершения", CURRENT_TIMESTAMP) > "Дедлайн") AND ("Дедлайн" < date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone)) AND ("Дедлайн" >= (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) - '1 year'::interval)))
+                                            Rows Removed by Filter: 141904
+                                            Storage: Disk  Maximum Storage: 6043kB
+                                            Buffers: temp read=756
+Planning:
+  Buffers: shared hit=4 read=4
+Planning Time: 0.948 ms
+Execution Time: 509.252 ms
+Seq Scan on "Заявление"  (cost=0.00..3061.00 rows=150000 width=16) (actual time=0.019..23.958 rows=150000.00 loops=1)
+  Filter: ("Дата_и_время_подачи" <= CURRENT_TIMESTAMP)
+  Buffers: shared hit=7 read=804
+Planning:
+  Buffers: shared read=4
+Planning Time: 0.176 ms
+Execution Time: 30.228 ms
+Различия №1|0
+Различия №3|0
+ROLLBACK
