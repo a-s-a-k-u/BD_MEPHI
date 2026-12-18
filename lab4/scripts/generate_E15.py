@@ -2,11 +2,12 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_appointment():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
-        for i in range(1, 21):  # 20 записей на личный прием в МФЦ/ведомство
+        for i in range(1, 21):
             appointment_date = f"2026-03-{(i % 28) + 1:02d}"
             hour = 9 + (i % 8)
             start_time = f"{hour:02d}:00:00"
@@ -14,9 +15,8 @@ def generate_appointment():
             address = f"г. Москва, Центр госуслуг «Мои Документы», окно №{(i % 15) + 1}"
             user_id = ((i - 1) % 50) + 1
             service_id = ((i - 1) % 20) + 1
-            application_id = i  # AK1 на Заявление_id
+            application_id = i
 
-            # id = i
             cursor.execute(
                 """
                 INSERT INTO Слот_приёма

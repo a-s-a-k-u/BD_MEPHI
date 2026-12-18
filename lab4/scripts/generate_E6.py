@@ -2,19 +2,19 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_regulation_requirement():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
 
         total_reqs = 0
-        for reg_id in range(1, 21):      #Для каждого из 20 регламентов
-            for req_id in range(1, 4):   #По 3 требования внутри каждого регламента
+        for reg_id in range(1, 21):
+            for req_id in range(1, 4):
                 name = f"Требование п.{req_id} регламента №{reg_id}"
                 description = f"Предоставление документа по пункту {req_id}"
                 is_mandatory = reg_id != 3 and req_id <= 2
 
-                # Явно передаем составной ключ (id = req_id, Регламент_id = reg_id)
                 cursor.execute(
                     """
                     INSERT INTO Требование_регламента (id, Регламент_id, Наименование, Описание, Обязательность)

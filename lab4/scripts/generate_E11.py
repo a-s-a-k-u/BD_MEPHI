@@ -1,15 +1,12 @@
 import psycopg2
 
-
 from connection import configure
+
 
 def generate_interdept_request():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
-
-
-
 
         for i in range(1, 26):
             status = "исполнен"
@@ -29,7 +26,6 @@ def generate_interdept_request():
             )
 
         conn.commit()
-
 
     except Exception as e:
         print(f"Error -> {e}")

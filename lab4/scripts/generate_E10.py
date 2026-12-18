@@ -2,6 +2,7 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_status_event():
     try:
         conn = psycopg2.connect(**configure)
@@ -33,7 +34,6 @@ def generate_status_event():
             event_counter += 1
 
         conn.commit()
-
 
     except Exception as e:
         print(f"Error -> {e}")

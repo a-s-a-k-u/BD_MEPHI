@@ -2,6 +2,7 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_application():
     try:
         conn = psycopg2.connect(**configure)
@@ -17,7 +18,6 @@ def generate_application():
             submitted_at = f"2026-02-{(i % 28) + 1:02d} 10:{i % 60:02d}:00+03"
             request_content = f"Запрос на предоставление государственной услуги по регламенту №{regulation_id}"
             status = statuses[i % 4]
-
 
             cursor.execute(
                 """

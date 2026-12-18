@@ -1,4 +1,3 @@
--- Несуществующий пользователь.
 DO $$
 DECLARE причина text; прошла boolean := false; новый_id bigint; номер text;
 BEGIN

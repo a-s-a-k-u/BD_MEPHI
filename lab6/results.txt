@@ -1,8 +1,8 @@
 SUCCESS payment: row exists, amount 100.00
 УСПЕХ: распределение отклонено: Превышена сумма начисления: лимит 1500.00
-SUCCESS status: На проверке -> Одобрено, event 178
+SUCCESS status: На проверке -> Одобрено, event 4514
 УСПЕХ: событие отклонено: Статус_из (НЕВЕРНЫЙ_СТАТУС) не совпадает с текущим статусом заявления (На проверке)
-SUCCESS registration: id 81, number ЛР-ЗАЯВ-81, status Подано
+SUCCESS registration: id 1001, number ЛР-ЗАЯВ-1001, status Подано
 УСПЕХ: регистрация отклонена: Пользователь -1 не найден
 SUCCESS complaint: status Рассмотрена, decisions 1, application unchanged
 УСПЕХ: завершение отклонено: Жалоба -1 не найдена

@@ -24,6 +24,5 @@ def check_audit():
     finally:
         conn.close()
 
-
 if __name__ == "__main__":
     check_audit()

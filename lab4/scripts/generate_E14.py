@@ -3,11 +3,11 @@ import random
 
 from connection import configure
 
+
 def generate_payment():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
-
 
         amounts = [500.00, 1500.00, 2000.00, 4000.00, 6000.00]
         methods = ["сбп", "банковская_карта", "лицевой_счет", "квитанция"]
@@ -26,7 +26,6 @@ def generate_payment():
                 """,
                 (i, status, currency, amount, payment_date, payment_method, user_id)
             )
-
 
         conn.commit()
 

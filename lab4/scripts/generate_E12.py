@@ -3,14 +3,13 @@ import random
 
 from connection import configure
 
+
 def generate_interdept_response():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
 
-
         statuses = ["получен", "принят"]
-
 
         for i in range(1, 26):
             status = random.choice(statuses)
@@ -34,7 +33,6 @@ def generate_interdept_response():
             FROM Ответ_на_запрос WHERE id=1
         ''')
         conn.commit()
-
 
     except Exception as e:
         print(f"Error -> {e}")

@@ -3,17 +3,16 @@ import random
 
 from connection import configure
 
+
 def generate_complaint_decision():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
 
-
         decision_types = ["удовлетворить_полностью", "удовлетворить_частично", "отказать"]
 
-
         for i in range(1, 16):
-            if i == 7:  # открытая жалоба для PR2_TEST
+            if i == 7:
                 continue
             decision_type = random.choice(decision_types)
             decision_text = f"Официальное решение комиссии ведомства по жалобе №{i}: {decision_type}"
@@ -29,9 +28,7 @@ def generate_complaint_decision():
                 (i, decision_type, decision_text, decided_at, user_id, complaint_id)
             )
 
-
         conn.commit()
-
 
     except Exception as e:
         print(f"Error -> {e}")

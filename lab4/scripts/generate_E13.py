@@ -2,6 +2,7 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_accrual():
     try:
         conn = psycopg2.connect(**configure)

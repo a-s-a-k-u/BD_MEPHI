@@ -2,11 +2,11 @@ import psycopg2
 
 from connection import configure
 
+
 def generate_document_version():
     try:
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
-
 
         for doc_id in range(1, 41):
             for ver_num in range(1, 3):
@@ -21,7 +21,6 @@ def generate_document_version():
                     """,
                     (ver_num, doc_id, doc_id, content, created_at, user_id)
                 )
-
 
         conn.commit()
 

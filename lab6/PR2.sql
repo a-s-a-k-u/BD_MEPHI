@@ -1,4 +1,3 @@
-
 CREATE OR REPLACE PROCEDURE завершить_жалобу(
     IN п_жалоба_id bigint,
     IN п_сотрудник_id bigint,
@@ -49,5 +48,3 @@ BEGIN
     UPDATE "Жалоба" SET "Статус" = 'Рассмотрена' WHERE id = п_жалоба_id;
 END;
 $$;
-
-

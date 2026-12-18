@@ -1,6 +1,3 @@
--- Запустить целиком в базе lab4. Изменения откатываются.
--- 3. Регистрация: пользователь 1, услуга 3, для которой нашёлся один
--- действующий регламент; пустой набор документов принят.
 DO $$
 DECLARE v_id bigint; v_no text; v_status text;
 BEGIN
@@ -15,4 +12,3 @@ BEGIN
     IF SQLERRM<>'test_rollback' THEN RAISE; END IF;
   END;
 END $$;
-

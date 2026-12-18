@@ -3,6 +3,7 @@ import random
 
 from connection import configure
 
+
 def generate_organization():
     try:
         conn = psycopg2.connect(**configure)
@@ -12,7 +13,7 @@ def generate_organization():
         streets = ["Ленинский пр-т", "Каширское ш.", "пр-т Мира", "ул. Профсоюзная", "Тверская ул."]
 
         org_ids = []
-        for i in range(1, 21):  #20 организаций
+        for i in range(1, 21):
             name = f"{random.choice(prefixes)} «ТехноПарк-{i}»"
             inn = f"{7701000000 + i:010d}"
             ogrn = f"{1027700000000 + i:013d}"
@@ -20,7 +21,6 @@ def generate_organization():
             phone = f"+7495{1000000 + i:07d}"
             email = f"org_{i}@corp-portal.ru"
 
-            #id = i
             cursor.execute(
                 """
                 INSERT INTO Организация_заявителя (id, Наименование, ИНН, ОГРН, Адрес, Телефон, Электронная_почта)

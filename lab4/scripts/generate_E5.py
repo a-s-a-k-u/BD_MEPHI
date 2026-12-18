@@ -3,6 +3,7 @@ import random
 
 from connection import configure
 
+
 def generate_regulation():
     try:
         conn = psycopg2.connect(**configure)
@@ -11,7 +12,7 @@ def generate_regulation():
         durations = [5, 10, 15, 30]
         reg_counter = 1
 
-        for service_id in range(1, 21):  #Для каждой из 20 услуг
+        for service_id in range(1, 21):
             name = f"Административный регламент услуги №{service_id}"
             version = f"v1.{service_id}"
             approval_date = f"2025-01-{(service_id % 28) + 1:02d}"
@@ -19,7 +20,6 @@ def generate_regulation():
             expiry_date = "2027-12-31"
             status = "действующий"
 
-            #id = reg_counter
             cursor.execute(
                 """
                 INSERT INTO Регламент (id, Наименование, Версия, Дата_утверждения, Срок_оказания_дней, Срок_действия, Статус, Услуга_id)

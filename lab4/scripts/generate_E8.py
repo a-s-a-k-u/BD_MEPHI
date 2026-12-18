@@ -3,6 +3,7 @@ import random
 
 from connection import configure
 
+
 def generate_application_document():
     try:
         conn = psycopg2.connect(**configure)
@@ -10,13 +11,11 @@ def generate_application_document():
         doc_types = ["Паспорт РФ", "Доверенность", "Выписка ЕГРН", "Справка о доходах", "Устав организации"]
         doc_counter = 1
 
-        for app_id in range(1, 41):  #По 1 документу на каждое из 40 заявлений
+        for app_id in range(1, 41):
             issue_date = f"2021-05-{(app_id % 28) + 1:02d}"
             doc_type = random.choice(doc_types)
             name = f"{doc_type} (к заявлению №{app_id})"
 
-            # id = doc_counter
-            # Заявление_id = app_id
             cursor.execute(
                 """
                 INSERT INTO Документ_заявления (id, Заявление_id, Дата_выдачи, Наименование, Тип)

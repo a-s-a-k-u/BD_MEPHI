@@ -3,6 +3,7 @@ import psycopg2
 
 from connection import configure
 
+
 def create_tables():
     try:
         conn = psycopg2.connect(**configure)

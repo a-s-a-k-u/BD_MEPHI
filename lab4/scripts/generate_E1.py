@@ -3,6 +3,7 @@ import random
 
 from connection import configure
 
+
 def generate_user():
     try:
         conn = psycopg2.connect(**configure)
@@ -13,7 +14,7 @@ def generate_user():
         middle_names = ["Сергеевич", "Александрович", "Викторович", "Игоревич", "Павлович", "Олегович"]
         roles = ["заявитель", "представитель_юрлица", "сотрудник_ведомства", "администратор"]
 
-        for i in range(1, 51):  #50 пользователей
+        for i in range(1, 51):
             last_name = random.choice(last_names)
             first_name = random.choice(first_names)
             middle_name = random.choice(middle_names)
@@ -25,12 +26,11 @@ def generate_user():
                 org_id = None
             elif i <= 25:
                 role = "представитель_юрлица"
-                org_id = ((i - 1) % 20) + 1  #Ссылка на Организация_заявителя
+                org_id = ((i - 1) % 20) + 1
             else:
                 role = random.choice(roles)
                 org_id = ((i - 1) % 20) + 1 if role == "представитель_юрлица" else None
 
-            #id = i
             cursor.execute(
                 """
                 INSERT INTO Пользователь (id, Фамилия, Имя, Отчество, Электронная_почта, Телефон, Роль, Организация_id)

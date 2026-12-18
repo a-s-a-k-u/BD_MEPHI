@@ -3,6 +3,7 @@ import random
 
 from connection import configure
 
+
 def generate_complaint():
     try:
         conn = psycopg2.connect(**configure)
@@ -28,9 +29,7 @@ def generate_complaint():
                 (i, complaint_number, submitted_at, content, complaint_type, status, user_id, department_id, application_id, submitted_at)
             )
 
-
         conn.commit()
-
 
     except Exception as e:
         print(f"Error -> {e}")
