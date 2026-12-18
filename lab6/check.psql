@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on
+\ir TR1.sql
+\ir TR2.sql
+\ir PR1.sql
+\ir PR2.sql
+\ir TR1_TEST.sql
+\ir TR1_UNSUCCESS.sql
+\ir TR2_TEST.sql
+\ir TR2_UNSUCCESS.sql
+\ir PR1_TEST.sql
+\ir PR1_UNSUCCESS.sql
+\ir PR2_TEST.sql
+\ir PR2_UNSUCCESS.sql
+\ir boundaries.sql
